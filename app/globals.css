@@ -889,6 +889,10 @@ footer p {
   color: #d7c69f;
 }
 
+body:has(.reader) {
+  overflow: hidden;
+}
+
 .reader {
   position: fixed;
   inset: 0;
@@ -924,8 +928,12 @@ footer p {
 }
 
 .reader-top button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
   text-align: left;
-  padding-left: 27px;
+  padding-left: 24px;
   border-right: 1px solid #d7bb7a25;
 }
 
@@ -1040,14 +1048,17 @@ footer p {
 
 .reading-page.epub-theme-paper {
   background: #ede4d4;
+  overflow: hidden;
 }
 
 .reading-page.epub-theme-sepia {
   background: #dfd0b0;
+  overflow: hidden;
 }
 
 .reading-page.epub-theme-night {
   background: #121816;
+  overflow: hidden;
 }
 
 .reading-page iframe {
@@ -1060,7 +1071,7 @@ footer p {
 .epub-viewer {
   width: min(820px, 100%);
   height: 100%;
-  min-height: 600px;
+  min-height: 0;
   background: #f9f4e8;
   box-shadow: 0 8px 35px #493b2828;
   transition: background-color 0.2s ease;
