@@ -51,8 +51,8 @@ For checksum verification, SmartScreen guidance, installer steps, portable usage
 
 ### Quick install
 
-1. Download `Mouseion-Setup-1.3.0-x64.exe` and `SHA256SUMS.txt` from the [v1.3.0 release](https://github.com/Anantgoel2005/Reading-Room/releases/tag/v1.3.0).
-2. Verify the installer with `Get-FileHash .\Mouseion-Setup-1.3.0-x64.exe -Algorithm SHA256`.
+1. Download `ReadingRoom-Setup-1.4.0-x64.exe` and `SHA256SUMS.txt` from the [v1.4.0 release](https://github.com/Anantgoel2005/Reading-Room/releases/tag/v1.4.0).
+2. Verify the installer with `Get-FileHash .\ReadingRoom-Setup-1.4.0-x64.exe -Algorithm SHA256`.
 3. Run the installer, choose the destination, and launch Reading Room from the Start menu or desktop shortcut.
 4. Select **Add books** and choose local PDF or EPUB files. Reading Room catalogues them without copying or uploading them.
 
