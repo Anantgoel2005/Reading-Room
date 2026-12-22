@@ -1,15 +1,15 @@
 :root {
-  --ink: #25201a;
-  --muted: #6e6556;
-  --paper: #f8f4e9;
-  --papyrus: #eee4cf;
-  --surface: #fcf9f2;
+  --ink: #1f1c18;
+  --muted: #6f685d;
+  --paper: #faf8f4;
+  --papyrus: #f3efe7;
+  --surface: #ffffff;
   --emerald: #12302b;
-  --emerald-deep: #0c231f;
-  --bronze: #9a703b;
-  --bronze-dark: #7a5526;
+  --emerald-deep: #0d2521;
+  --bronze: #b57b3c;
+  --bronze-dark: #9e672c;
   --gold: #d4b270;
-  --border: #cfc2ab;
+  --border: #e7e1d6;
   --font-serif: Georgia, "Times New Roman", serif;
   --font-sans: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
 }
@@ -27,9 +27,8 @@ body {
   font-family: var(--font-sans);
   color: var(--ink);
   background: var(--paper);
-  background-image: radial-gradient(#8d765418 0.65px, transparent 0.75px);
-  background-size: 9px 9px;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -86,9 +85,10 @@ img {
 
 .brand strong {
   display: block;
-  font-family: var(--font-serif);
-  font-size: 15px;
-  letter-spacing: 1.4px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
   line-height: 1.15;
 }
 
@@ -124,9 +124,9 @@ img {
 }
 
 .hero {
-  padding: 72px 0 80px;
-  background: linear-gradient(115deg, #ece2cc 0%, #f8f4e9 58%, #f1e8d6 100%);
-  border-bottom: 1px solid #bdae9355;
+  padding: 68px 0 76px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
 }
 
 .hero-grid {
@@ -374,14 +374,17 @@ img {
 .card-icon {
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
-  background: #12302b12;
-  color: var(--bronze);
-  font-family: var(--font-serif);
-  font-size: 18px;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #f3efe7;
+  color: var(--emerald);
   margin-bottom: 14px;
+}
+
+.card-icon svg {
+  width: 19px;
+  height: 19px;
 }
 
 .card h3 {

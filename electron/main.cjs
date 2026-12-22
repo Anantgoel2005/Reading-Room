@@ -47,7 +47,7 @@ function createWindow() {
     minWidth: 900,
     minHeight: 650,
     show: true,
-    backgroundColor: "#f2ead8",
+    backgroundColor: "#faf8f4",
     title: "Reading Room",
     icon: path.join(__dirname, "..", "desktop-dist", "icon.png"),
     autoHideMenuBar: true,

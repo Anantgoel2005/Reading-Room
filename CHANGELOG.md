@@ -4,6 +4,14 @@ Notable changes to Reading Room are documented here. Versions follow [Semantic V
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-22
+
+### Changed
+
+- Redesigned the desktop UI in a modern **Warm Editorial** style: sleek forest-emerald sidebar with inline SVG icons, minimal sticky top bar with `Ctrl+K` search pill, **Continue Reading** spotlight card (remembering the last opened book), rounded procedural book covers with clean geometric accents, and streamlined reader chrome.
+- Removed legacy Greek/antique ornaments (temple hero banner, rotated diamond cover frames, alpha empty seal, and typographic flourishes).
+- Updated the download website, README screenshots, and walkthrough GIF to match the new UI.
+
 ## [1.4.0] - 2026-12-22
 
 ### Added
@@ -45,6 +53,7 @@ Notable changes to Reading Room are documented here. Versions follow [Semantic V
 
 - Resolved all dependency vulnerabilities reported by `npm audit` at release preparation time.
 
-[Unreleased]: https://github.com/Anantgoel2005/Reading-Room/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/Anantgoel2005/Reading-Room/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/Anantgoel2005/Reading-Room/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/Anantgoel2005/Reading-Room/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/Anantgoel2005/Reading-Room/compare/v1.2.0...v1.3.0

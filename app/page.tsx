@@ -34,23 +34,18 @@ declare global {
   }
 }
 
-const SECTIONS = [
-  { name: "Library", icon: "▦" },
-  { name: "Reading now", icon: "◔" },
-  { name: "Favourites", icon: "◇" },
-] as const;
-
 const FILTERS = ["All works", "In progress", "EPUB", "PDF"] as const;
 
 const SORT_KEY = "reading-room:sort";
 const LEGACY_SORT_KEY = "mouseion:sort";
 const EPUB_PREFS_KEY = "reading-room:epub-prefs";
 const LEGACY_EPUB_PREFS_KEY = "mouseion:epub-prefs";
+const LAST_OPENED_KEY = "reading-room:last-opened";
 
 const EPUB_THEMES: Record<EpubTheme, { label: string; bg: string; fg: string; link: string }> = {
-  paper: { label: "Light", bg: "#f9f4e8", fg: "#352f27", link: "#8a5d2d" },
-  sepia: { label: "Sepia", bg: "#efe1c2", fg: "#3d2e1b", link: "#7a4a18" },
-  night: { label: "Night", bg: "#1a2220", fg: "#ddd4c1", link: "#d4b270" },
+  paper: { label: "Light", bg: "#faf8f4", fg: "#2f2a24", link: "#8f5d29" },
+  sepia: { label: "Sepia", bg: "#f1e4c9", fg: "#3a2d1d", link: "#7a4a18" },
+  night: { label: "Night", bg: "#171d1b", fg: "#ddd5c5", link: "#d4b270" },
 };
 
 function loadSortMode(): SortMode {
@@ -83,9 +78,96 @@ function loadEpubPrefs(): { theme: EpubTheme; fontSize: number } {
   }
 }
 
+function loadLastOpenedId(): number | null {
+  try {
+    const raw = window.localStorage.getItem(LAST_OPENED_KEY);
+    const parsed = raw ? Number(raw) : NaN;
+    return Number.isFinite(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 function normalizeHref(href: string) {
   return (href || "").split("#")[0].replace(/^\/+/, "").toLowerCase();
 }
+
+function NavIcon({ name }: { name: "Library" | "Reading now" | "Favourites" }) {
+  if (name === "Library") {
+    return (
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="3.5" width="3.5" height="13" rx="0.8" />
+        <rect x="8.2" y="3.5" width="3.5" height="13" rx="0.8" />
+        <path d="M13.5 4.2l3.1 12.1-3 .8L10.5 5z" />
+      </svg>
+    );
+  }
+  if (name === "Reading now") {
+    return (
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M10 5.5C8.4 4.4 6 4 3 4.5v10.5c3-.5 5.4-.1 7 1 1.6-1.1 4-1.5 7-1V4.5c-3-.5-5.4-.1-7 1z" />
+        <path d="M10 5.5v10.5" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10 16.5s-6.5-3.9-6.5-8.4A3.6 3.6 0 0 1 10 5.7a3.6 3.6 0 0 1 6.5 2.4c0 4.5-6.5 8.4-6.5 8.4z" />
+    </svg>
+  );
+}
+
+function CoverArtwork({ color }: { color: string }) {
+  if (color === "lapis") {
+    return (
+      <svg className="cover-art" viewBox="0 0 120 80" fill="none" aria-hidden="true">
+        <rect x="52" y="28" width="22" height="52" stroke="currentColor" strokeWidth="1.2" opacity="0.32" />
+        <rect x="78" y="14" width="20" height="66" stroke="currentColor" strokeWidth="1.2" opacity="0.28" />
+        <rect x="102" y="34" width="18" height="46" stroke="currentColor" strokeWidth="1.2" opacity="0.24" />
+        <line x1="40" y1="79" x2="120" y2="79" stroke="currentColor" strokeWidth="1.2" opacity="0.35" />
+      </svg>
+    );
+  }
+  if (color === "olive") {
+    return (
+      <svg className="cover-art" viewBox="0 0 120 80" fill="none" aria-hidden="true">
+        <circle cx="84" cy="48" r="22" fill="currentColor" opacity="0.12" />
+        <circle cx="84" cy="48" r="22" stroke="currentColor" strokeWidth="1.2" opacity="0.32" />
+        <line x1="48" y1="30" x2="114" y2="30" stroke="currentColor" strokeWidth="1.2" opacity="0.3" />
+        <line x1="60" y1="18" x2="60" y2="76" stroke="currentColor" strokeWidth="1.2" opacity="0.25" />
+      </svg>
+    );
+  }
+  if (color === "wine") {
+    return (
+      <svg className="cover-art" viewBox="0 0 120 80" fill="none" aria-hidden="true">
+        <path d="M52 80V44a26 26 0 0 1 52 0v36" stroke="currentColor" strokeWidth="1.2" opacity="0.3" />
+        <path d="M64 80V48a14 14 0 0 1 28 0v32" stroke="currentColor" strokeWidth="1.2" opacity="0.24" />
+      </svg>
+    );
+  }
+  if (color === "bronze" || color === "sand") {
+    return (
+      <svg className="cover-art" viewBox="0 0 120 80" fill="none" aria-hidden="true">
+        <rect x="46" y="20" width="66" height="10" fill="currentColor" opacity="0.16" />
+        <rect x="46" y="38" width="52" height="10" fill="currentColor" opacity="0.14" />
+        <rect x="46" y="56" width="60" height="10" fill="currentColor" opacity="0.12" />
+      </svg>
+    );
+  }
+  return (
+    <svg className="cover-art" viewBox="0 0 120 80" fill="none" aria-hidden="true">
+      <rect x="48" y="18" width="44" height="44" stroke="currentColor" strokeWidth="1.2" opacity="0.28" />
+      <rect x="66" y="30" width="42" height="42" fill="currentColor" opacity="0.1" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+const SECTIONS: { name: "Library" | "Reading now" | "Favourites" }[] = [
+  { name: "Library" },
+  { name: "Reading now" },
+  { name: "Favourites" },
+];
 
 export default function Home() {
   const [volumes, setVolumes] = useState<Volume[]>([]);
@@ -94,6 +176,7 @@ export default function Home() {
   const [filter, setFilter] = useState<string>("All works");
   const [section, setSection] = useState<string>("Library");
   const [sortMode, setSortMode] = useState<SortMode>(() => loadSortMode());
+  const [lastOpenedId, setLastOpenedId] = useState<number | null>(() => loadLastOpenedId());
   const [active, setActive] = useState<Volume | null>(null);
   const [view, setView] = useState<"grid" | "list">("grid");
   const [notice, setNotice] = useState("");
@@ -188,6 +271,12 @@ export default function Home() {
 
   const openBook = useCallback((book: Volume, trigger?: HTMLElement | null) => {
     lastTriggerRef.current = trigger ?? null;
+    setLastOpenedId(book.id);
+    try {
+      window.localStorage.setItem(LAST_OPENED_KEY, String(book.id));
+    } catch {
+      // Ignore storage unavailability.
+    }
     setPdfOutline([]);
     setPdfPageState({ page: 1, pages: 0 });
     setPdfJump(null);
@@ -260,7 +349,7 @@ export default function Home() {
                 color: `${palette.fg} !important`,
                 "font-family": "Georgia, serif",
                 "line-height": "1.75",
-                padding: "22px 8%",
+                padding: "28px 9%",
               },
               "a, a:visited": { color: `${palette.link} !important` },
             });
@@ -410,6 +499,18 @@ export default function Home() {
       ? `${(totalSize / 1e6).toFixed(totalSize ? 1 : 0)} MB`
       : `${(totalSize / 1e9).toFixed(1)} GB`;
 
+  const spotlightBook = useMemo(() => {
+    if (!volumes.length) return null;
+    if (lastOpenedId !== null) {
+      const remembered = volumes.find((v) => v.id === lastOpenedId && v.progress < 100);
+      if (remembered) return remembered;
+    }
+    const inProgress = volumes
+      .filter((v) => v.progress > 0 && v.progress < 100)
+      .sort((a, b) => b.progress - a.progress);
+    return inProgress[0] ?? volumes[0];
+  }, [volumes, lastOpenedId]);
+
   const activePdfOutlineIndex = useMemo(() => {
     let idx = -1;
     for (let i = 0; i < pdfOutline.length; i += 1) {
@@ -441,8 +542,8 @@ export default function Home() {
     if (addedCount > 0) {
       flash(
         addedCount === 1
-          ? "1 new volume is ready for offline reading."
-          : `${addedCount} new volumes are ready for offline reading.`,
+          ? "1 new book is ready for offline reading."
+          : `${addedCount} new books are ready for offline reading.`,
       );
     }
   };
@@ -456,11 +557,11 @@ export default function Home() {
     if (addedCount > 0) {
       flash(
         addedCount === 1
-          ? "1 dropped volume has been catalogued."
-          : `${addedCount} dropped volumes have been catalogued.`,
+          ? "1 dropped book has been added."
+          : `${addedCount} dropped books have been added.`,
       );
     } else {
-      flash("No new PDF or EPUB volumes were added.");
+      flash("No new PDF or EPUB files were added.");
     }
   };
 
@@ -476,7 +577,7 @@ export default function Home() {
     if (!next) return;
     setVolumes(next);
     closeReader();
-    flash("The volume was removed from the catalogue. The original file was not deleted.");
+    flash("Removed from your library. The original file was not deleted.");
   };
 
   const openSection = (nextSection: string) => {
@@ -498,6 +599,7 @@ export default function Home() {
   };
 
   const epubThemeClass = activeFormat === "EPUB" ? `epub-theme-${epubPrefs.theme}` : "";
+  const showSpotlight = Boolean(spotlightBook && section === "Library" && !query.trim());
 
   return (
     <main
@@ -526,16 +628,11 @@ export default function Home() {
     >
       <aside className="sidebar">
         <button type="button" className="brand" onClick={() => openSection("Library")}>
-          <span className="brand-mark">
-            <img src="./icon.png" alt="" />
-          </span>
-          <span>
-            <small>YOUR</small>READING ROOM<em>PRIVATE LIBRARY</em>
-          </span>
+          <img className="brand-icon" src="./icon.png" alt="" width="30" height="30" />
+          <span className="brand-name">Reading Room</span>
         </button>
 
         <nav aria-label="Library navigation">
-          <p>COLLECTION</p>
           {SECTIONS.map((item) => (
             <button
               type="button"
@@ -544,27 +641,28 @@ export default function Home() {
               aria-current={section === item.name ? "page" : undefined}
               onClick={() => openSection(item.name)}
             >
-              <span>{item.icon}</span>
-              {item.name}
+              <NavIcon name={item.name} />
+              <span className="nav-label">{item.name}</span>
               <b>{sectionCount(item.name)}</b>
             </button>
           ))}
         </nav>
 
-        <div className="quote">
-          <span>❧</span>
-          <p>“A library is not a luxury, but one of the necessities of life.”</p>
-          <small>— HENRY WARD BEECHER</small>
-        </div>
-        <div className="offline-mark">
-          ● <span>OFFLINE · LOCAL FILES</span>
+        <div className="sidebar-footer">
+          <div className="offline-badge">
+            <i aria-hidden="true" />
+            <span>Offline · Local</span>
+          </div>
         </div>
       </aside>
 
       <section className="content" id="top">
-        <header>
+        <header className="topbar">
           <label className="search">
-            <span aria-hidden="true">⌕</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5" />
+              <path d="M13.5 13.5L17 17" />
+            </svg>
             <input
               ref={searchInputRef}
               value={query}
@@ -575,10 +673,10 @@ export default function Home() {
                   event.currentTarget.blur();
                 }
               }}
-              placeholder="Search by title or author…"
+              placeholder="Search books, authors…"
               aria-label="Search library by title or author"
             />
-            {query && (
+            {query ? (
               <button
                 type="button"
                 className="search-clear"
@@ -590,69 +688,14 @@ export default function Home() {
               >
                 ×
               </button>
+            ) : (
+              <kbd className="search-kbd" aria-hidden="true">
+                Ctrl+K
+              </kbd>
             )}
           </label>
-          <div className="header-actions">
-            <div className="offline-pill">● OFFLINE</div>
-            <div className="avatar">
-              <img src="./icon.png" alt="Reading Room" />
-            </div>
-          </div>
-        </header>
 
-        <div className="hero">
-          <div className="hero-copy">
-            <p className="eyebrow">
-              <span /> YOUR PRIVATE COLLECTION <span />
-            </p>
-            <h1>{section === "Library" ? "The Great Library" : section}</h1>
-            <p className="subtitle">Your books, preserved on this device</p>
-            <div className="stats">
-              <div>
-                <b>{volumes.length}</b>
-                <span>VOLUMES</span>
-              </div>
-              <i />
-              <div>
-                <b>{readableSize}</b>
-                <span>ON DISK</span>
-              </div>
-              <i />
-              <div>
-                <b>{inProgressCount}</b>
-                <span>IN PROGRESS</span>
-              </div>
-            </div>
-          </div>
-          <div className="temple" aria-hidden="true">
-            <div className="sun-disc" />
-            <div className="pediment">
-              <span>KNOWLEDGE ENDURES</span>
-            </div>
-            <div className="columns">
-              {[1, 2, 3, 4, 5].map((column) => (
-                <i key={column} />
-              ))}
-            </div>
-            <div className="steps" />
-          </div>
-        </div>
-
-        <div className="toolbar">
-          <div className="filters" role="group" aria-label="Filter books">
-            {FILTERS.map((item) => (
-              <button
-                type="button"
-                key={item}
-                className={filter === item ? "selected" : ""}
-                aria-pressed={filter === item}
-                onClick={() => setFilter(item)}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-          <div className="tools">
+          <div className="topbar-actions">
             <select
               className="sort-select"
               aria-label="Sort library"
@@ -664,111 +707,208 @@ export default function Home() {
               <option value="author">Author</option>
               <option value="progress">Progress</option>
             </select>
-            <button
-              type="button"
-              className={view === "grid" ? "chosen" : ""}
-              aria-pressed={view === "grid"}
-              onClick={() => setView("grid")}
-              aria-label="Grid view"
-            >
-              ▦
-            </button>
-            <button
-              type="button"
-              className={view === "list" ? "chosen" : ""}
-              aria-pressed={view === "list"}
-              onClick={() => setView("list")}
-              aria-label="List view"
-            >
-              ☷
-            </button>
+
+            <div className="view-toggle" role="group" aria-label="View layout">
+              <button
+                type="button"
+                className={view === "grid" ? "chosen" : ""}
+                aria-pressed={view === "grid"}
+                onClick={() => setView("grid")}
+                aria-label="Grid view"
+              >
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="5" height="5" rx="1" />
+                  <rect x="10.5" y="2.5" width="5" height="5" rx="1" />
+                  <rect x="2.5" y="10.5" width="5" height="5" rx="1" />
+                  <rect x="10.5" y="10.5" width="5" height="5" rx="1" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className={view === "list" ? "chosen" : ""}
+                aria-pressed={view === "list"}
+                onClick={() => setView("list")}
+                aria-label="List view"
+              >
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6.5 4.5h9M6.5 9h9M6.5 13.5h9" />
+                  <circle cx="3" cy="4.5" r="0.8" fill="currentColor" stroke="none" />
+                  <circle cx="3" cy="9" r="0.8" fill="currentColor" stroke="none" />
+                  <circle cx="3" cy="13.5" r="0.8" fill="currentColor" stroke="none" />
+                </svg>
+              </button>
+            </div>
+
             <button type="button" className="import-button" onClick={chooseBooks}>
-              ＋ <span>ADD BOOKS</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" />
+              </svg>
+              <span>Add Books</span>
             </button>
           </div>
-        </div>
+        </header>
 
-        <div className={`library ${view}`}>
-          {filtered.map((book, index) => (
-            <article
-              className="book-card"
-              key={book.id}
-              role="button"
-              tabIndex={0}
-              aria-label={`Open ${book.title}${book.author ? ` by ${book.author}` : ""} (${book.format})`}
-              style={{ "--delay": `${index * 45}ms` } as React.CSSProperties}
-              onClick={(event) => openBook(book, event.currentTarget)}
-              onKeyDown={(event) => {
-                if (event.target !== event.currentTarget) return;
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  openBook(book, event.currentTarget);
-                }
-              }}
-            >
-              <div className={`cover ${book.color}`}>
-                <div className="cover-frame">
-                  <span className="corner tl">⌜</span>
-                  <span className="corner tr">⌝</span>
-                  <b>{book.glyph}</b>
-                  <small>{book.title}</small>
-                  <i>❦</i>
+        <div className="workspace">
+          {showSpotlight && spotlightBook && (
+            <section className="spotlight" aria-label="Continue reading">
+              <div className="spotlight-label">
+                {spotlightBook.progress > 0 ? "CONTINUE READING" : "READY TO READ"}
+              </div>
+              <div className="spotlight-body">
+                <div className={`spotlight-cover cover-tone-${spotlightBook.color}`} aria-hidden="true">
+                  <span>{spotlightBook.title}</span>
+                  <CoverArtwork color={spotlightBook.color} />
                 </div>
-                <div className="spine" />
-                <span className="format">{book.format}</span>
+                <div className="spotlight-info">
+                  <h1>{spotlightBook.title}</h1>
+                  {spotlightBook.author && <p className="spotlight-author">{spotlightBook.author}</p>}
+                  <p className="spotlight-meta">
+                    {spotlightBook.format} ·{" "}
+                    {spotlightBook.progress > 0 ? `${spotlightBook.progress}% read` : "Not started yet"}
+                  </p>
+                </div>
+                <div className="spotlight-progress">
+                  <div className="progress-track">
+                    <i style={{ width: `${spotlightBook.progress}%` }} />
+                  </div>
+                  <span>{spotlightBook.progress}%</span>
+                </div>
                 <button
                   type="button"
-                  className={`favourite ${book.favorite ? "saved" : ""}`}
-                  onClick={(event) => toggleFavorite(event, book.id)}
-                  aria-label={book.favorite ? "Remove from favourites" : "Add to favourites"}
-                  aria-pressed={Boolean(book.favorite)}
+                  className="resume-button"
+                  onClick={(event) => openBook(spotlightBook, event.currentTarget)}
                 >
-                  {book.favorite ? "◆" : "◇"}
+                  <svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                    <path d="M3 2.2L11.5 7 3 11.8z" />
+                  </svg>
+                  <span>{spotlightBook.progress > 0 ? "Resume" : "Read"}</span>
+                  <span className="resume-chevron" aria-hidden="true">
+                    ›
+                  </span>
                 </button>
               </div>
-              <div className="book-info">
-                <h2>{book.title}</h2>
-                {book.author && <p>{book.author}</p>}
-                <div className="progress-row">
-                  <div>
-                    <i style={{ width: `${book.progress}%` }} />
-                  </div>
-                  <span>{book.progress ? `${book.progress}%` : "Unread"}</span>
-                </div>
-              </div>
-            </article>
-          ))}
+            </section>
+          )}
 
-          {loaded && !filtered.length && (
-            <div className="empty">
-              <div className="empty-seal">Α</div>
-              <b>{volumes.length ? "No volumes match this view" : "Your library awaits"}</b>
+          {!showSpotlight && section !== "Library" && (
+            <div className="section-heading">
+              <h1>{section}</h1>
               <p>
-                {volumes.length
-                  ? "Try another search or catalogue filter."
-                  : "Add downloaded PDF and EPUB files. They remain on your computer and are available offline."}
+                {filtered.length} {filtered.length === 1 ? "book" : "books"}
               </p>
-              {!volumes.length && (
-                <button type="button" onClick={chooseBooks}>
-                  ADD YOUR FIRST BOOKS
-                </button>
-              )}
             </div>
           )}
-        </div>
 
-        <footer>
-          <span>☙</span>
-          <p>READING ROOM · PRIVATE OFFLINE LIBRARY</p>
-          <span>❧</span>
-        </footer>
+          <div className="filter-bar">
+            <div className="filters" role="group" aria-label="Filter books">
+              {FILTERS.map((item) => (
+                <button
+                  type="button"
+                  key={item}
+                  className={filter === item ? "selected" : ""}
+                  aria-pressed={filter === item}
+                  onClick={() => setFilter(item)}
+                >
+                  {item === "All works" ? "All" : item}
+                </button>
+              ))}
+            </div>
+            <div className="inline-stats">
+              {volumes.length} {volumes.length === 1 ? "book" : "books"} · {inProgressCount} in
+              progress · {readableSize}
+            </div>
+          </div>
+
+          <div className={`library ${view}`}>
+            {filtered.map((book, index) => (
+              <article
+                className="book-card"
+                key={book.id}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open ${book.title}${book.author ? ` by ${book.author}` : ""} (${book.format})`}
+                style={{ "--delay": `${Math.min(index, 12) * 35}ms` } as React.CSSProperties}
+                onClick={(event) => openBook(book, event.currentTarget)}
+                onKeyDown={(event) => {
+                  if (event.target !== event.currentTarget) return;
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openBook(book, event.currentTarget);
+                  }
+                }}
+              >
+                <div className="cover-well">
+                  <span className="format-badge">{book.format}</span>
+                  <button
+                    type="button"
+                    className={`favourite ${book.favorite ? "saved" : ""}`}
+                    onClick={(event) => toggleFavorite(event, book.id)}
+                    aria-label={book.favorite ? "Remove from favourites" : "Add to favourites"}
+                    aria-pressed={Boolean(book.favorite)}
+                  >
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill={book.favorite ? "currentColor" : "none"}
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M10 16.5s-6.5-3.9-6.5-8.4A3.6 3.6 0 0 1 10 5.7a3.6 3.6 0 0 1 6.5 2.4c0 4.5-6.5 8.4-6.5 8.4z" />
+                    </svg>
+                  </button>
+                  <div className={`cover cover-tone-${book.color}`}>
+                    <div className="spine" aria-hidden="true" />
+                    <div className="cover-content">
+                      <span className="cover-title">{book.title}</span>
+                      {book.author && <span className="cover-author">{book.author}</span>}
+                    </div>
+                    <CoverArtwork color={book.color} />
+                  </div>
+                </div>
+                <div className="book-info">
+                  <h2>{book.title}</h2>
+                  <p className="book-author">{book.author || "\u00A0"}</p>
+                  <div className="progress-row">
+                    <div className="progress-track">
+                      <i style={{ width: `${book.progress}%` }} />
+                    </div>
+                    <span>{book.progress ? `${book.progress}%` : "Unread"}</span>
+                  </div>
+                </div>
+              </article>
+            ))}
+
+            {loaded && !filtered.length && (
+              <div className="empty">
+                <div className="empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 6.5C10 5.2 7.2 4.8 4 5.3v12.5c3.2-.5 6-.1 8 1.2 2-1.3 4.8-1.7 8-1.2V5.3c-3.2-.5-6-.1-8 1.2z" />
+                    <path d="M12 6.5V19" />
+                  </svg>
+                </div>
+                <b>{volumes.length ? "No books match this view" : "Your library is empty"}</b>
+                <p>
+                  {volumes.length
+                    ? "Try a different search query or filter."
+                    : "Add local PDF or EPUB files. They stay right on your computer and work offline."}
+                </p>
+                {!volumes.length && (
+                  <button type="button" onClick={chooseBooks}>
+                    Add your first books
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
       </section>
 
       {isDragging && (
         <div className="drop-overlay" aria-live="polite">
           <div>
             <b>Drop PDF or EPUB books</b>
-            <span>Release to add them to your offline catalogue</span>
+            <span>Release to add them to your local library</span>
           </div>
         </div>
       )}
@@ -777,9 +917,12 @@ export default function Home() {
         <div className="reader" role="dialog" aria-modal="true" aria-label={active.title}>
           <div className="reader-top">
             <button type="button" onClick={closeReader}>
-              ← <span>Return to the Library</span>
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M11 4L6 9l5 5" />
+              </svg>
+              <span>Library</span>
             </button>
-            <div>
+            <div className="reader-title-block">
               <b>{active.title}</b>
               {active.author && <span>{active.author}</span>}
             </div>
@@ -790,7 +933,7 @@ export default function Home() {
               onBlur={() => setConfirmRemove(false)}
               title="Remove from library"
             >
-              {confirmRemove ? "Confirm" : "Remove"}
+              {confirmRemove ? "Confirm remove" : "Remove"}
             </button>
           </div>
 
@@ -825,23 +968,23 @@ export default function Home() {
                     key={`${entry.page}-${index}-${entry.title}`}
                     className={isCurrent ? "current" : ""}
                     aria-current={isCurrent ? "true" : undefined}
-                    style={{ paddingLeft: `${9 + entry.level * 12}px` }}
+                    style={{ paddingLeft: `${10 + entry.level * 12}px` }}
                     onClick={() => {
                       jumpTokenRef.current += 1;
                       setPdfJump({ page: entry.page, token: jumpTokenRef.current });
                     }}
                   >
-                    <span>P.{String(entry.page).padStart(2, "0")}</span>
+                    <span>p. {entry.page}</span>
                     {entry.title}
                   </button>
                 );
               })
             ) : (
               <div className="pdf-note">
-                <b>PDF READER</b>
+                <b>Navigation tips</b>
                 <span>
-                  Scroll naturally. At a page boundary, keep scrolling to turn the page. Use Ctrl +
-                  wheel to zoom.
+                  Scroll naturally between pages, use arrow keys to turn, or press Ctrl + scroll to
+                  zoom.
                 </span>
               </div>
             )}
@@ -927,7 +1070,7 @@ export default function Home() {
                 {pdfPageState.pages
                   ? ` · Page ${pdfPageState.page} of ${pdfPageState.pages}`
                   : ""}
-                {" · Stored locally · Available offline"}
+                {" · Local file"}
               </span>
             )}
           </div>
@@ -936,7 +1079,7 @@ export default function Home() {
 
       {notice && (
         <div className="toast" role="status" aria-live="polite">
-          ✓ {notice}
+          {notice}
         </div>
       )}
     </main>

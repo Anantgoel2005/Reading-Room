@@ -6,8 +6,8 @@ Reading Room (formerly Mouseion) supports 64-bit Windows 10 and newer. Official 
 
 | File | Use it when |
 | --- | --- |
-| `ReadingRoom-Setup-1.4.0-x64.exe` | You want a normal installation, an uninstall entry, and optional Start menu and desktop shortcuts. |
-| `ReadingRoom-Portable-1.4.0-x64.exe` | You want to run Reading Room without installing it. |
+| `ReadingRoom-Setup-1.5.0-x64.exe` | You want a normal installation, an uninstall entry, and optional Start menu and desktop shortcuts. |
+| `ReadingRoom-Portable-1.5.0-x64.exe` | You want to run Reading Room without installing it. |
 | `SHA256SUMS.txt` | You want to confirm that the downloaded executables match the files published by the project. |
 
 ## Verify the download
@@ -15,8 +15,8 @@ Reading Room (formerly Mouseion) supports 64-bit Windows 10 and newer. Official 
 Open PowerShell in the folder containing the downloaded files and run:
 
 ```powershell
-Get-FileHash .\ReadingRoom-Setup-1.4.0-x64.exe -Algorithm SHA256
-Get-FileHash .\ReadingRoom-Portable-1.4.0-x64.exe -Algorithm SHA256
+Get-FileHash .\ReadingRoom-Setup-1.5.0-x64.exe -Algorithm SHA256
+Get-FileHash .\ReadingRoom-Portable-1.5.0-x64.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -24,7 +24,7 @@ Compare each computed hash with the matching entry in `SHA256SUMS.txt`. Do not r
 
 ## Install Reading Room
 
-1. Run `ReadingRoom-Setup-1.4.0-x64.exe`.
+1. Run `ReadingRoom-Setup-1.5.0-x64.exe`.
 2. If Microsoft Defender SmartScreen appears, confirm that the publisher is listed as unknown, select **More info**, verify that the filename matches the official release, and choose **Run anyway** only if you downloaded it from this repository and verified its checksum.
 3. Choose the installation directory.
 4. Choose whether to create Start menu and desktop shortcuts.
@@ -35,7 +35,7 @@ Reading Room records catalogue metadata and reading positions under `%APPDATA%\R
 
 ## Run the portable edition
 
-1. Move `ReadingRoom-Portable-1.4.0-x64.exe` to the folder from which you want to keep it.
+1. Move `ReadingRoom-Portable-1.5.0-x64.exe` to the folder from which you want to keep it.
 2. Verify its checksum as described above.
 3. Run the executable and add local PDF or EPUB files.
 
