@@ -19,10 +19,10 @@
     <meta property="og:image" content="https://readingroom.builtbyanant.site/assets/library.png?v=4" />
     <link rel="icon" href="./assets/icon.png?v=4" />
     <link rel="canonical" href="https://readingroom.builtbyanant.site/" />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=2" />
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header" id="site-header">
       <div class="container nav-inner">
         <a class="brand" href="#top">
           <img src="./assets/icon.png?v=4" alt="Reading Room icon" width="34" height="34" />
@@ -36,27 +36,41 @@
           <a class="nav-cta" href="#download">Download</a>
         </nav>
       </div>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     </header>
 
     <main id="top">
       <section class="hero">
+        <div class="hero-glow hero-glow-emerald" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-amber" aria-hidden="true"></div>
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow"><span aria-hidden="true"></span> PRIVATE · OFFLINE · WINDOWS <span aria-hidden="true"></span></p>
-            <h1>A calm home for the books already on your PC.</h1>
-            <p class="lead">
+            <p class="eyebrow hero-enter" style="--enter-delay: 0ms">
+              <span class="status-dot" aria-hidden="true"></span>
+              PRIVATE · OFFLINE · WINDOWS
+            </p>
+            <h1 class="hero-enter" style="--enter-delay: 70ms">
+              A calm home for the books already on your PC.
+            </h1>
+            <p class="lead hero-enter" style="--enter-delay: 140ms">
               Reading Room is a fast, distraction-free desktop library for local PDF and EPUB files.
               No sign-ins, no cloud uploads, and no analytics — just your collection, preserved on your device.
             </p>
 
-            <div class="download-panel" id="download">
+            <div class="download-panel hero-enter" id="download" style="--enter-delay: 210ms">
               <div class="download-buttons">
                 <a
                   id="download-installer"
-                  class="btn btn-primary"
+                  class="btn btn-primary btn-sheen"
                   href="https://github.com/Anantgoel2005/Reading-Room/releases/download/v1.5.0/ReadingRoom-Setup-1.5.0-x64.exe"
                 >
-                  <span class="btn-label">Download Installer</span>
+                  <span class="btn-row">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 3v8.5m0 0l-3.2-3.2M9 11.5l3.2-3.2" />
+                      <path d="M3 13.5v1a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1" />
+                    </svg>
+                    <span class="btn-label">Download Installer</span>
+                  </span>
                   <small id="installer-meta">Windows 10/11 (64-bit) · v1.5.0</small>
                 </a>
                 <a
@@ -70,7 +84,10 @@
               </div>
 
               <div class="release-meta">
-                <span id="release-version" class="pill">Latest: v1.5.0</span>
+                <span id="release-version" class="pill">
+                  <i class="pill-dot" aria-hidden="true"></i>
+                  <span id="release-version-text">Latest: v1.5.0</span>
+                </span>
                 <a
                   id="checksums-link"
                   href="https://github.com/Anantgoel2005/Reading-Room/releases/download/v1.5.0/SHA256SUMS.txt"
@@ -81,26 +98,47 @@
                   href="https://github.com/Anantgoel2005/Reading-Room/releases/latest"
                   target="_blank"
                   rel="noreferrer"
-                  >Release notes</a
+                  >Release notes ↗</a
                 >
               </div>
+
+              <ul class="trust-strip" aria-label="Highlights">
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+                  100% offline
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+                  Zero telemetry
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+                  MIT open source
+                </li>
+              </ul>
+
               <p class="fine-print">
                 Formerly named <strong>Mouseion</strong>. Existing Mouseion libraries migrate automatically on first launch.
               </p>
             </div>
           </div>
 
-          <div class="hero-media">
-            <div class="window-frame">
-              <div class="window-bar" aria-hidden="true">
-                <i></i><i></i><i></i>
-                <span id="preview-caption">Reading Room · Live Walkthrough</span>
+          <div class="hero-media hero-enter" style="--enter-delay: 160ms">
+            <div class="preview-stage" id="preview-stage">
+              <div class="preview-halo" aria-hidden="true"></div>
+              <div class="window-frame" id="window-frame">
+                <div class="window-bar" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                  <span id="preview-caption">Reading Room · Live Walkthrough</span>
+                </div>
+                <div class="window-screen">
+                  <img
+                    id="preview-image"
+                    src="./assets/demo.gif?v=4"
+                    alt="Reading Room walkthrough showing the Warm Editorial library, search, favourites, EPUB reading, and PDF page turning"
+                  />
+                </div>
               </div>
-              <img
-                id="preview-image"
-                src="./assets/demo.gif?v=4"
-                alt="Reading Room walkthrough showing the Warm Editorial library, search, favourites, EPUB reading, and PDF page turning"
-              />
             </div>
             <div class="preview-tabs" role="group" aria-label="Switch preview">
               <button type="button" class="preview-tab active" data-src="./assets/demo.gif?v=4" data-caption="Reading Room · Live Walkthrough">
@@ -119,48 +157,51 @@
 
       <section class="section" id="features">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="eyebrow"><span aria-hidden="true"></span> DESIGNED FOR FOCUS <span aria-hidden="true"></span></p>
             <h2>Everything you need to read. Nothing that gets in the way.</h2>
+            <p class="section-sub">
+              Purpose-built readers, instant local organization, and a deliberately small security footprint.
+            </p>
           </div>
 
           <div class="feature-grid">
-            <article class="card">
+            <article class="card reveal" style="--reveal-delay: 0ms">
               <span class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l6 2.5v4.8c0 3.4-2.5 5.9-6 6.7-3.5-.8-6-3.3-6-6.7V5.5L10 3z"/></svg>
               </span>
               <h3>Private &amp; offline by design</h3>
               <p>Zero accounts, telemetry, ads, or background network calls. Your books and reading progress never leave your computer.</p>
             </article>
-            <article class="card">
+            <article class="card reveal" style="--reveal-delay: 60ms">
               <span class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="12" height="14" rx="1.5"/><path d="M7 7h6M7 10h6M7 13h4"/></svg>
               </span>
               <h3>Built-in PDF reader</h3>
               <p>Interactive outline and bookmarks sidebar, smooth page turns, fit-page/fit-width modes, remembered zoom, keyboard, wheel, and swipe controls.</p>
             </article>
-            <article class="card">
+            <article class="card reveal" style="--reveal-delay: 120ms">
               <span class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5C8.4 4.4 6 4 3 4.5v10.5c3-.5 5.4-.1 7 1 1.6-1.1 4-1.5 7-1V4.5c-3-.5-5.4-.1-7 1z"/><path d="M10 5.5v10.5"/></svg>
               </span>
               <h3>Comfortable EPUB reading</h3>
               <p>Light, Sepia, and Night themes, adjustable font sizing, automatic metadata extraction, chapter TOC highlighting, and saved reading position.</p>
             </article>
-            <article class="card">
+            <article class="card reveal" style="--reveal-delay: 180ms">
               <span class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="11" y="3" width="6" height="6" rx="1"/><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></svg>
               </span>
               <h3>Effortless library tools</h3>
               <p>Continue Reading spotlight, instant search (Ctrl+K), sorting by recent/title/author/progress, favourites, format filters, grid or list views, and drag-and-drop import.</p>
             </article>
-            <article class="card">
+            <article class="card reveal" style="--reveal-delay: 240ms">
               <span class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5a1.5 1.5 0 0 1 1.5-1.5h4l1.5 2h5.5A1.5 1.5 0 0 1 17 8.5v6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5z"/></svg>
               </span>
               <h3>You keep ownership</h3>
               <p>Reading Room indexes files right where they already live — it never copies, locks, or deletes your original PDF and EPUB files.</p>
             </article>
-            <article class="card">
+            <article class="card reveal" style="--reveal-delay: 300ms">
               <span class="card-icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3.2 3.2L15 6.8"/></svg>
               </span>
@@ -173,25 +214,37 @@
 
       <section class="section section-alt" id="install">
         <div class="container install-grid">
-          <div>
+          <div class="reveal">
             <p class="eyebrow"><span aria-hidden="true"></span> QUICK SETUP <span aria-hidden="true"></span></p>
             <h2>Install and verify in under a minute</h2>
             <ol class="steps">
-              <li>
-                <strong>Download</strong> either the Windows Installer (Start menu &amp; desktop shortcuts) or the standalone Portable edition above.
+              <li class="reveal" style="--reveal-delay: 60ms">
+                <span class="step-num" aria-hidden="true">1</span>
+                <div>
+                  <strong>Download</strong> either the Windows Installer (Start menu &amp; desktop shortcuts) or the standalone Portable edition above.
+                </div>
               </li>
-              <li>
-                <strong>Verify the checksum</strong> by comparing PowerShell's SHA-256 output against the published <code>SHA256SUMS.txt</code>.
+              <li class="reveal" style="--reveal-delay: 120ms">
+                <span class="step-num" aria-hidden="true">2</span>
+                <div>
+                  <strong>Verify the checksum</strong> by comparing PowerShell's SHA-256 output against the published <code>SHA256SUMS.txt</code>.
+                </div>
               </li>
-              <li>
-                <strong>Run &amp; add books.</strong> Because the app isn't commercially code-signed yet, Windows SmartScreen may show an unrecognized app notice — choose <em>More info → Run anyway</em> only after verifying the download came from GitHub Releases.
+              <li class="reveal" style="--reveal-delay: 180ms">
+                <span class="step-num" aria-hidden="true">3</span>
+                <div>
+                  <strong>Run &amp; add books.</strong> Because the app isn't commercially code-signed yet, Windows SmartScreen may show an unrecognized app notice — choose <em>More info → Run anyway</em> only after verifying the download came from GitHub Releases.
+                </div>
               </li>
             </ol>
           </div>
 
-          <div class="code-card">
+          <div class="code-card reveal" style="--reveal-delay: 120ms">
             <div class="code-head">
-              <span>PowerShell · Verify SHA-256</span>
+              <span class="code-head-label">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5L7 8l-2.5 2.5M8.5 11H12"/></svg>
+                PowerShell · Verify SHA-256
+              </span>
               <button type="button" id="copy-hash-cmd" class="copy-btn">Copy</button>
             </div>
             <pre><code id="hash-cmd">Get-FileHash .\ReadingRoom-Setup-1.5.0-x64.exe -Algorithm SHA256
@@ -205,7 +258,7 @@ Get-Content .\SHA256SUMS.txt</code></pre>
       </section>
 
       <section class="section privacy-band" id="privacy">
-        <div class="container privacy-inner">
+        <div class="container privacy-inner reveal">
           <div>
             <p class="eyebrow light"><span aria-hidden="true"></span> SECURITY &amp; PRIVACY <span aria-hidden="true"></span></p>
             <h2>Small privileged surface. Complete transparency.</h2>
@@ -236,6 +289,6 @@ Get-Content .\SHA256SUMS.txt</code></pre>
       </div>
     </footer>
 
-    <script src="./app.js" defer></script>
+    <script src="./app.js?v=2" defer></script>
   </body>
 </html>
