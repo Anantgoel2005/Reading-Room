@@ -5,21 +5,24 @@ const { pathToFileURL } = require("node:url");
 const { createCatalogue } = require("./catalogue.cjs");
 const { resolveLibraryFileRequest } = require("./protocol.cjs");
 
-const mouseionData = path.join(app.getPath("appData"), "Mouseion");
-const libraryFile = path.join(mouseionData, "library.json");
+const appDataDir = path.join(app.getPath("appData"), "Reading Room");
+const libraryFile = path.join(appDataDir, "library.json");
 
 if (!fs.existsSync(libraryFile)) {
-  for (const legacyName of ["The Alexandrian", "the-alexandrian-reader"]) {
+  for (const legacyName of ["Mouseion", "The Alexandrian", "the-alexandrian-reader"]) {
     const legacyFile = path.join(app.getPath("appData"), legacyName, "library.json");
-    if (fs.existsSync(legacyFile)) {
-      fs.mkdirSync(mouseionData, { recursive: true });
+    if (!fs.existsSync(legacyFile)) continue;
+    try {
+      fs.mkdirSync(appDataDir, { recursive: true });
       fs.copyFileSync(legacyFile, libraryFile);
       break;
+    } catch {
+      // Keep starting cleanly even if a legacy catalogue cannot be copied.
     }
   }
 }
 
-app.setPath("userData", mouseionData);
+app.setPath("userData", appDataDir);
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -37,6 +40,7 @@ protocol.registerSchemesAsPrivileged([
 let mainWindow;
 
 function createWindow() {
+  const indexHtmlPath = path.join(__dirname, "..", "desktop-dist", "index.html");
   const window = new BrowserWindow({
     width: 1440,
     height: 920,
@@ -44,7 +48,7 @@ function createWindow() {
     minHeight: 650,
     show: true,
     backgroundColor: "#f2ead8",
-    title: "Mouseion",
+    title: "Reading Room",
     icon: path.join(__dirname, "..", "desktop-dist", "icon.png"),
     autoHideMenuBar: true,
     webPreferences: {
@@ -57,7 +61,11 @@ function createWindow() {
   });
 
   window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
-  window.loadFile(path.join(__dirname, "..", "desktop-dist", "index.html"));
+  window.webContents.on("will-navigate", (event) => {
+    event.preventDefault();
+  });
+
+  window.loadFile(indexHtmlPath);
   mainWindow = window;
   window.on("closed", () => {
     if (mainWindow === window) mainWindow = undefined;
@@ -67,7 +75,11 @@ function createWindow() {
 
 function fromMainFrame(handler) {
   return (event, ...args) => {
-    if (!mainWindow || event.senderFrame !== mainWindow.webContents.mainFrame) {
+    if (
+      !mainWindow ||
+      mainWindow.isDestroyed() ||
+      event.senderFrame !== mainWindow.webContents.mainFrame
+    ) {
       throw new Error("Rejected IPC request from an untrusted frame");
     }
     return handler(...args);
@@ -80,7 +92,7 @@ function registerIpcHandlers(catalogue) {
     "library:choose",
     fromMainFrame(async () => {
       const result = await dialog.showOpenDialog({
-        title: "Add books to Mouseion",
+        title: "Add books to Reading Room",
         properties: ["openFile", "multiSelections"],
         filters: [{ name: "PDF and EPUB books", extensions: ["pdf", "epub"] }],
       });
@@ -89,14 +101,26 @@ function registerIpcHandlers(catalogue) {
   );
   ipcMain.handle(
     "library:add-paths",
-    fromMainFrame((paths) => catalogue.addPaths(Array.isArray(paths) ? paths : [])),
+    fromMainFrame((paths) =>
+      catalogue.addPaths(Array.isArray(paths) ? paths.filter((p) => typeof p === "string") : []),
+    ),
   );
   ipcMain.handle(
     "library:reading",
-    fromMainFrame((id, progress, location) => catalogue.updateReading(id, progress, location)),
+    fromMainFrame((id, progress, location) => {
+      if (!Number.isFinite(id) || !Number.isFinite(Number(progress))) return;
+      if (location !== undefined && typeof location !== "string") return;
+      catalogue.updateReading(id, progress, location);
+    }),
   );
-  ipcMain.handle("library:favorite", fromMainFrame((id) => catalogue.toggleFavorite(id)));
-  ipcMain.handle("library:remove", fromMainFrame((id) => catalogue.remove(id)));
+  ipcMain.handle(
+    "library:favorite",
+    fromMainFrame((id) => (Number.isFinite(id) ? catalogue.toggleFavorite(id) : catalogue.list())),
+  );
+  ipcMain.handle(
+    "library:remove",
+    fromMainFrame((id) => (Number.isFinite(id) ? catalogue.remove(id) : catalogue.list())),
+  );
 }
 
 if (!app.requestSingleInstanceLock()) {
@@ -105,13 +129,14 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(() => {
     const catalogue = createCatalogue(libraryFile);
 
-    protocol.handle("alexandria-file", (request) => {
-      const filePath = resolveLibraryFileRequest(
-        request.url,
-        catalogue.read().map((item) => item.path),
-      );
+    protocol.handle("alexandria-file", async (request) => {
+      const filePath = resolveLibraryFileRequest(request.url, catalogue.allowedPaths());
       if (!filePath) return new Response("Not found", { status: 404 });
-      return net.fetch(pathToFileURL(filePath).toString());
+      try {
+        return await net.fetch(pathToFileURL(filePath).toString());
+      } catch {
+        return new Response("Not found", { status: 404 });
+      }
     });
 
     registerIpcHandlers(catalogue);

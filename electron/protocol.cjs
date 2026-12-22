@@ -21,13 +21,18 @@ function resolveLibraryFileRequest(requestUrl, libraryPaths) {
     if (
       url.protocol !== "alexandria-file:" ||
       url.hostname !== "local" ||
+      url.username ||
+      url.password ||
       url.search ||
       url.hash
     ) {
       return null;
     }
 
-    const requestedPath = canonicalPath(decodeURIComponent(url.pathname.slice(1)));
+    const decodedPath = decodeURIComponent(url.pathname.slice(1));
+    if (!decodedPath || decodedPath.includes("\0")) return null;
+
+    const requestedPath = canonicalPath(decodedPath);
     const extension = path.extname(requestedPath).toLowerCase();
     if (!new Set([".pdf", ".epub"]).has(extension)) return null;
 
@@ -40,4 +45,4 @@ function resolveLibraryFileRequest(requestUrl, libraryPaths) {
   }
 }
 
-module.exports = { resolveLibraryFileRequest };
+module.exports = { canonicalPath, pathKey, resolveLibraryFileRequest };

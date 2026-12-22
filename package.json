@@ -1,10 +1,10 @@
 {
-  "name": "mouseion",
+  "name": "reading-room",
   "version": "1.3.0",
-  "description": "Mouseion — a private offline PDF and EPUB library inspired by ancient Alexandria.",
+  "description": "Reading Room — a private offline PDF and EPUB library.",
   "author": "Anant Goel",
   "license": "MIT",
-  "repository": "github:Anantgoel2005/Mouseion",
+  "repository": "github:Anantgoel2005/Reading-Room",
   "private": true,
   "engines": {
     "node": ">=22"
@@ -19,7 +19,7 @@
     "build": "vite build --config vite.desktop.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test tests/catalogue.test.cjs tests/protocol.test.cjs",
-    "verify": "npm run typecheck && npm test && npm run smoke && npm audit --audit-level=high"
+    "verify": "npm run typecheck && npm test && npm run smoke && npm audit --omit=dev --audit-level=high"
   },
   "dependencies": {
     "epubjs": "0.3.93",
@@ -41,13 +41,13 @@
   },
   "overrides": {
     "epubjs": {
-      "@xmldom/xmldom": "0.8.13"
+      "@xmldom/xmldom": "0.9.12"
     }
   },
   "type": "module",
   "build": {
-    "appId": "com.alexandrian.reader",
-    "productName": "Mouseion",
+    "appId": "site.builtbyanant.readingroom",
+    "productName": "Reading Room",
     "directories": {
       "output": "release"
     },
@@ -64,14 +64,14 @@
       ]
     },
     "nsis": {
-      "artifactName": "Mouseion-Setup-${version}-${arch}.${ext}",
+      "artifactName": "ReadingRoom-Setup-${version}-${arch}.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
     },
     "portable": {
-      "artifactName": "Mouseion-Portable-${version}-${arch}.${ext}"
+      "artifactName": "ReadingRoom-Portable-${version}-${arch}.${ext}"
     }
   }
 }

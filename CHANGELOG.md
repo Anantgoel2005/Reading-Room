@@ -1,16 +1,23 @@
 # Changelog
 
-Notable changes to Mouseion are documented here. Versions follow [Semantic Versioning](https://semver.org/).
+Notable changes to Reading Room are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
 ### Added
 
+- Download website hosted on GitHub Pages at `readingroom.builtbyanant.site`.
+- Library sorting (Recent, Title, Author, Progress).
+- PDF outline/bookmarks sidebar with active section highlight and saved zoom/fit mode.
+- EPUB reading themes (Light, Sepia, Night) and font-size controls.
 - A reproducible animated product walkthrough generated from real Electron smoke-test states.
 - A complete Windows installation, checksum, upgrade, portable-use, and uninstallation guide.
 
 ### Changed
 
+- Rebranded the application from Mouseion to **Reading Room**, with automatic migration of existing `%APPDATA%\Mouseion\library.json` and saved preferences.
+- Upgraded `epubjs`'s `@xmldom/xmldom` override to `0.9.12` and resolved all runtime dependency vulnerabilities.
+- Hardened PDF/EPUB reader lifecycle, catalogue metadata parsing, canonical path deduplication, and Electron navigation guards.
 - Expanded the Electron smoke flow to cover favourites, catalogue search, reading progress, and second-page render completion.
 
 ## [1.3.0] - 2026-08-11
@@ -34,5 +41,5 @@ Notable changes to Mouseion are documented here. Versions follow [Semantic Versi
 
 - Resolved all dependency vulnerabilities reported by `npm audit` at release preparation time.
 
-[Unreleased]: https://github.com/Anantgoel2005/Mouseion/compare/v1.3.0...HEAD
-[1.3.0]: https://github.com/Anantgoel2005/Mouseion/compare/v1.2.0...v1.3.0
+[Unreleased]: https://github.com/Anantgoel2005/Reading-Room/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/Anantgoel2005/Reading-Room/compare/v1.2.0...v1.3.0

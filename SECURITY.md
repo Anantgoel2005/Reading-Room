@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are applied to the latest published Mouseion release.
+Security fixes are applied to the latest published Reading Room release.
 
 | Version | Supported |
 | --- | --- |
@@ -17,7 +17,7 @@ Do not include private book files, personal file paths, or other sensitive local
 
 ## Security model
 
-Mouseion is an offline-first desktop application:
+Reading Room is an offline-first desktop application:
 
 - The renderer is sandboxed, uses context isolation, and has Node integration disabled.
 - A narrow preload bridge exposes only the library operations required by the interface.
@@ -30,6 +30,6 @@ The catalogue contains local file paths, favourites, and reading progress. It re
 
 ## Release integrity and Windows SmartScreen
 
-Official binaries are available only from this repository's [GitHub Releases](https://github.com/Anantgoel2005/Mouseion/releases). GitHub displays a SHA-256 digest for each uploaded release asset so downloads can be checked for integrity.
+Official binaries are available only from this repository's [GitHub Releases](https://github.com/Anantgoel2005/Reading-Room/releases). GitHub displays a SHA-256 digest for each uploaded release asset so downloads can be checked for integrity.
 
-Mouseion is not currently signed with a commercial code-signing certificate. Windows SmartScreen may therefore display an “unrecognized app” warning, especially for a new release with limited download reputation. This warning is a distribution limitation, not a request to disable Windows security controls; only run a binary after confirming it came from the official release page.
+Reading Room is not currently signed with a commercial code-signing certificate. Windows SmartScreen may therefore display an “unrecognized app” warning, especially for a new release with limited download reputation. This warning is a distribution limitation, not a request to disable Windows security controls; only run a binary after confirming it came from the official release page.

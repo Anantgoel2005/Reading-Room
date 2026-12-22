@@ -52,7 +52,7 @@ async function epubFixture(filePath) {
   );
   zip.file(
     "OEBPS/content.opf",
-    '<?xml version="1.0" encoding="UTF-8"?><package version="3.0" unique-identifier="id" xmlns="http://www.idpf.org/2007/opf"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">mouseion-smoke</dc:identifier><dc:title>The Odyssey</dc:title><dc:creator>Homer</dc:creator><dc:language>en</dc:language><meta property="dcterms:modified">2026-08-11T00:00:00Z</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="chapter" href="chapter.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="chapter"/></spine></package>',
+    '<?xml version="1.0" encoding="UTF-8"?><package version="3.0" unique-identifier="id" xmlns="http://www.idpf.org/2007/opf"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">reading-room-smoke</dc:identifier><dc:title>The Odyssey</dc:title><dc:creator>Homer</dc:creator><dc:language>en</dc:language><meta property="dcterms:modified">2026-08-11T00:00:00Z</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="chapter" href="chapter.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="chapter"/></spine></package>',
   );
   zip.file(
     "OEBPS/nav.xhtml",
@@ -93,17 +93,18 @@ async function capture(window, outputPath) {
 }
 
 async function captureDemoStep(window, fileName) {
-  if (!process.env.MOUSEION_DEMO_DIR) return;
+  const demoDir = process.env.READING_ROOM_DEMO_DIR || process.env.MOUSEION_DEMO_DIR;
+  if (!demoDir) return;
   // Let React state, book-cover entrances, and reader transitions settle so the
   // generated portfolio demo represents the finished UI rather than mid-motion frames.
   await wait(1000);
-  await capture(window, path.join(process.env.MOUSEION_DEMO_DIR, fileName));
+  await capture(window, path.join(demoDir, fileName));
 }
 
 app
   .whenReady()
   .then(async () => {
-    const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "mouseion-electron-"));
+    const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "reading-room-electron-"));
     const pdf = path.join(temporary, "Meditations.pdf");
     const epub = path.join(temporary, "The Odyssey.epub");
     await Promise.all([pdfFixture(pdf), epubFixture(epub)]);
@@ -148,7 +149,10 @@ app
       (count) => count === 2,
       "Library rendering",
     );
-    await capture(window, process.env.MOUSEION_LIBRARY_SCREENSHOT);
+    await capture(
+      window,
+      process.env.READING_ROOM_LIBRARY_SCREENSHOT || process.env.MOUSEION_LIBRARY_SCREENSHOT,
+    );
     await captureDemoStep(window, "01-library.png");
 
     await window.webContents.executeJavaScript(
@@ -235,7 +239,10 @@ app
       'Boolean(document.querySelector(".pdf-page-loading"))',
     );
     if (loadingIndicator) throw new Error("PDF loading indicator did not clear after rendering");
-    await capture(window, process.env.MOUSEION_READER_SCREENSHOT);
+    await capture(
+      window,
+      process.env.READING_ROOM_READER_SCREENSHOT || process.env.MOUSEION_READER_SCREENSHOT,
+    );
     await captureDemoStep(window, "05-pdf-reader.png");
 
     await window.webContents.executeJavaScript(
